@@ -45,7 +45,7 @@ public class CodingBat {
 
     public String helloName(String name) {
 
-        return("Hello " + name + "!");
+        return"Hello " + name + "!";
     }
 
     public Map<String, String> mapAB4(Map<String, String> map) {
