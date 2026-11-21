@@ -10,7 +10,7 @@ public class Snake extends Animal{
         public String getDescription() {
             return "Wąż";
         }
-    public void makeSound() {
+        public void makeSound() {
         System.out.println("Ssss");
-    }
+        }
 }

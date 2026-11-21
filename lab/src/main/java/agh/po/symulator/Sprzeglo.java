@@ -1,7 +1,7 @@
 package agh.po.symulator;
 
 public class Sprzeglo extends Komponent{
-    boolean stanSprzegla;
+    private boolean stanSprzegla;
 
     public Sprzeglo(String nazwa, double waga, double cena){
         super(nazwa, waga, cena);
@@ -16,6 +16,10 @@ public class Sprzeglo extends Komponent{
     public void zwolnij(){
         stanSprzegla = false;
         System.out.println("Sprzeglo zwolnione.");
+    }
+
+    public boolean isStanSprzegla(){
+        return stanSprzegla;
     }
 
 

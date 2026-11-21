@@ -1,19 +1,20 @@
 package agh.po.symulator;
 
 public class SkrzyniaBiegow extends Komponent{
-    int aktualnyBieg;
-    int iloscBiegow;
-    double aktualnePrzelozenie;
-    Sprzeglo sprzeglo;
+    private int aktualnyBieg;
+    private final int iloscBiegow = 5;
+    private double aktualnePrzelozenie;
+    private Sprzeglo sprzeglo;
 
-    public SkrzyniaBiegow(String nazwa, double waga, double cena) {
+    public SkrzyniaBiegow(String nazwa, double waga, double cena, Sprzeglo sprzeglo) {
         super(nazwa, waga, cena);
-        aktualnyBieg = 0;
+        this.sprzeglo = sprzeglo;
+        this.aktualnyBieg = 0;
         aktualizacjaPrzelozenia();
     }
     public void zwiekszBieg(){
         sprzeglo.wcisnij();
-        if(aktualnyBieg > iloscBiegow){
+        if(aktualnyBieg < iloscBiegow && sprzeglo.isStanSprzegla()){
             aktualnyBieg++;
             System.out.println("Bieg zwiekszony na: " + aktualnyBieg);
 
@@ -27,14 +28,14 @@ public class SkrzyniaBiegow extends Komponent{
 
     public void zmniejszBieg(){
         sprzeglo.wcisnij();
-        if(aktualnyBieg > 0 && sprzeglo.stanSprzegla == true){
+        if(aktualnyBieg > 0 && sprzeglo.isStanSprzegla()){
             aktualnyBieg--;
             System.out.println("Bieg zmniejszony na: " + aktualnyBieg);
 
             aktualizacjaPrzelozenia();
         }
         else {
-            System.out.println("Samochod jest na biegu jalowym (0). ");
+            System.out.println("Samochod jest na biegu jalowym. ");
         }
         sprzeglo.zwolnij();
     }
@@ -56,7 +57,22 @@ public class SkrzyniaBiegow extends Komponent{
             case 4:
                 aktualnePrzelozenie = 1.75;
                 break;
+            case 5:
+                aktualnePrzelozenie = 2.0;
+                break;
         }
         System.out.println("    -> Nowe przelozenie: " + aktualnePrzelozenie);
+    }
+
+    public double getAktualnePrzelozenie(){
+        return aktualnePrzelozenie;
+    }
+
+    public Sprzeglo getSprzeglo() {
+        return sprzeglo;
+    }
+
+    public int getAktualnyBieg(){
+        return aktualnyBieg;
     }
 }
