@@ -16,9 +16,15 @@ public class Pozycja {
 
 
     public void przemiesc(double dt, double v, Pozycja cel) {
+
+
+        if (cel == null || dt <= 0 || v <= 0) {
+            return;
+        }
+
         double odleglosc = Math.sqrt(Math.pow(cel.x - this.x, 2) + Math.pow(cel.y - this.y, 2));
 
-        if (odleglosc == 0 || dt == 0 || v == 0) {
+        if (odleglosc == 0) {
             return;
         }
 

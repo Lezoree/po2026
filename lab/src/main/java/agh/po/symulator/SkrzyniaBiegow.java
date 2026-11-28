@@ -13,8 +13,12 @@ public class SkrzyniaBiegow extends Komponent{
         aktualizacjaPrzelozenia();
     }
     public void zwiekszBieg(){
-        sprzeglo.wcisnij();
-        if(aktualnyBieg < iloscBiegow && sprzeglo.isStanSprzegla()){
+
+        if (sprzeglo == null || !sprzeglo.isStanSprzegla()){
+            throw new IllegalStateException("Nie mozna wrzucic biego bez wcisnietego sprzegla. ");
+        }
+
+        if(aktualnyBieg < iloscBiegow){
             aktualnyBieg++;
             System.out.println("Bieg zwiekszony na: " + aktualnyBieg);
 
@@ -23,12 +27,15 @@ public class SkrzyniaBiegow extends Komponent{
         else {
             System.out.println("Osiagnieto maksymalny bieg: " + iloscBiegow);
         }
-        sprzeglo.zwolnij();
     }
 
     public void zmniejszBieg(){
-        sprzeglo.wcisnij();
-        if(aktualnyBieg > 0 && sprzeglo.isStanSprzegla()){
+
+        if(sprzeglo == null || !sprzeglo.isStanSprzegla()){
+            throw new IllegalStateException("Nie mozna wrzucic biego bez wcisnietego sprzegla. ");
+        }
+
+        if(aktualnyBieg > 0){
             aktualnyBieg--;
             System.out.println("Bieg zmniejszony na: " + aktualnyBieg);
 
@@ -37,7 +44,7 @@ public class SkrzyniaBiegow extends Komponent{
         else {
             System.out.println("Samochod jest na biegu jalowym. ");
         }
-        sprzeglo.zwolnij();
+
     }
 
     public void aktualizacjaPrzelozenia(){
