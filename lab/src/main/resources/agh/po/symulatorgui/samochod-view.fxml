@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="710.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <TitledPane animated="false" text="Samochód">
+               <content>
+                  <VBox spacing="2.0">
+                     <children>
+                        <HBox prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Model" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="122.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Waga" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefWidth="200.0" spacing="7.0">
+                           <children>
+                              <Button mnemonicParsing="false" text="Włącz" />
+                              <Button mnemonicParsing="false" text="Wyłacz" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+            <TitledPane animated="false" layoutX="10.0" layoutY="10.0" style="-fx-background-color: linear-gradient(to bottom, #FFF3B0, #E09F3E);" text="Skrzyniia Biegów">
+               <content>
+                  <VBox spacing="2.0">
+                     <children>
+                        <HBox prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Model" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="122.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Waga" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefWidth="200.0" spacing="7.0">
+                           <children>
+                              <Button mnemonicParsing="false" text="Zwiększ bieg" />
+                              <Button mnemonicParsing="false" text="Zmniejsz bieg" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+            <TitledPane animated="false" layoutX="10.0" layoutY="189.0" style="-fx-background-color: linear-gradient(to bottom, #FFF3B0, #E09F3E);" text="Silnik">
+               <content>
+                  <VBox spacing="2.0">
+                     <children>
+                        <HBox prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Model" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="122.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Waga" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefWidth="200.0" spacing="7.0">
+                           <children>
+                              <Button mnemonicParsing="false" text="Dodaj gazu" />
+                              <Button mnemonicParsing="false" text="Zdejmij gazu" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+            <TitledPane animated="false" layoutX="10.0" layoutY="368.0" style="-fx-background-color: linear-gradient(to bottom, #FFF3B0, #E09F3E);" text="Sprzęgło">
+               <content>
+                  <VBox spacing="2.0">
+                     <children>
+                        <HBox prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Model" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="122.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Waga" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
+                           <children>
+                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <TextField />
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_CENTER" prefWidth="200.0" spacing="7.0">
+                           <children>
+                              <Button mnemonicParsing="false" text="Naciśnij" />
+                              <Button mnemonicParsing="false" text="Zwolnij" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </content>
+            </TitledPane>
+         </children></VBox>
+   </left>
+   <center>
+      <AnchorPane style="-fx-background-color: khaki;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="TOP_CENTER" layoutX="317.0" layoutY="2.0" spacing="5.0">
+               <children>
+                  <Label alignment="TOP_LEFT" text="Samochód" />
+                  <ComboBox prefWidth="150.0" />
+                  <Button mnemonicParsing="false" text="Dodaj nowy" />
+                  <Button mnemonicParsing="false" text="Usuń" />
+               </children>
+            </HBox>
+            <ImageView fitHeight="64.0" fitWidth="64.0" layoutX="35.0" layoutY="42.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@samochud.png" />
+               </image>
+            </ImageView>
+            <Label layoutX="35.0" layoutY="19.0" text="Mapa" />
+            <Label layoutX="57.0" layoutY="89.0" text="Car" />
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
