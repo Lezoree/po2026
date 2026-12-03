@@ -1,38 +1,74 @@
 @startuml
 left to right direction
+skinparam packageStyle rectangle
 
-' TODO: zastąpcie "Użytkownik" właściwą nazwą aktora (np. Klient, Pracownik,
-' Administrator...) i dodajcie kolejnych aktorów, jeśli ich macie więcej.
-actor "Użytkownik" as User
+actor "Gracz" as Gracz
+actor "Przeciwnik AI" as AI
 
-package "Nazwa waszej aplikacji" {
+rectangle "Gra Strategiczna 4X" {
 
-    ' TODO: to są tylko przykładowe, generyczne przypadki użycia.
-    ' Zastąpcie je / dopiszcie własne, dopasowane do waszego tematu projektu.
-    usecase "Zaloguj się" as UC_Login
-    usecase "Przeglądaj dane" as UC_Browse
-    usecase "Dodaj nowy element" as UC_Add
-    usecase "Edytuj istniejący element" as UC_Edit
-    usecase "Usuń element" as UC_Delete
+  package "Eksploracja i walka" {
+    usecase "Wykonaj ruch jednostką" as UC_Ruch
+    usecase "Sprawdź koszt terenu\ni dostępność pola" as UC_Teren
+    usecase "Odkryj mgłę wojny\ni zbadaj ruiny" as UC_Mgla
+    usecase "Zaatakuj wrogą jednostkę" as UC_Atak
+    usecase "Oblicz wynik starcia" as UC_Walka
+    usecase "Przejmij wrogą osadę" as UC_Przejecie
+  }
 
-    User --> UC_Login
-    User --> UC_Browse
-    User --> UC_Add
-    User --> UC_Edit
-    User --> UC_Delete
+  package "Rozwój imperium" {
+    usecase "Załóż nową osadę" as UC_Zaloz
+    usecase "Rozbuduj osadę\n(kolejka produkcji)" as UC_Rozbuduj
+    usecase "Wybierz badanie\ntechnologii" as UC_Tech
+    usecase "Sprawdź wymagania\ntechnologiczne i zasoby" as UC_Wymagania
+  }
 
-    ' Przykład relacji <<include>> — UC_Add zawsze wymaga bycia zalogowanym.
-    UC_Add .> UC_Login : <<include>>
-    UC_Edit .> UC_Login : <<include>>
-    UC_Delete .> UC_Login : <<include>>
+  package "Zarządzanie rozgrywką" {
+    usecase "Zakończ turę" as UC_Tura
+    usecase "Przelicz przychody,\nprodukcję i badania" as UC_Przelicz
+    usecase "Wykonaj turę AI" as UC_TuraAI
+    usecase "Zapisz / Wczytaj\nstan gry" as UC_Zapis
+  }
 }
 
-' Wskazówki:
-' - left to right direction układa aktorów po lewej, przypadki po prawej
-'   (czytelniejsze przy więcej niż 1 aktorze).
-' - <<include>> = przypadek ZAWSZE wywołuje inny jako swoją część.
-' - <<extend>> = przypadek OPCJONALNIE rozszerza inny, tylko w pewnych warunkach.
-' - Grupujcie powiązane przypadki użycia w podpakiety (package "Nazwa grupy" { ... }),
-'   jeśli macie ich więcej niż 5-6 — tak jak w materiale z zajęć (system biblioteczny).
+' Powiązania aktorów
+Gracz --> UC_Ruch
+Gracz --> UC_Atak
+Gracz --> UC_Zaloz
+Gracz --> UC_Rozbuduj
+Gracz --> UC_Tech
+Gracz --> UC_Tura
+Gracz --> UC_Zapis
+
+AI --> UC_TuraAI
+AI --> UC_Ruch
+AI --> UC_Atak
+
+' Relacje <<include>> (zawsze wykonywane jako część)
+UC_Ruch ..> UC_Teren : <<include>>
+UC_Atak ..> UC_Walka : <<include>>
+UC_Rozbuduj ..> UC_Wymagania : <<include>>
+UC_Tech ..> UC_Wymagania : <<include>>
+UC_Tura ..> UC_Przelicz : <<include>>
+
+' Relacje <<extend>> (opcjonalne, zależne od warunku)
+UC_Mgla ..> UC_Ruch : <<extend>>
+UC_Przejecie ..> UC_Atak : <<extend>>
+UC_TuraAI ..> UC_Tura : <<extend>>
+
+note right of UC_Mgla
+  tylko gdy jednostka wchodzi
+  w pobliże nieodkrytych heksów
+end note
+
+note right of UC_Przejecie
+  tylko gdy na polu stoi
+  wroga osada bez obrońców
+end note
+
+note right of UC_TuraAI
+  tylko w trybie gry
+  przeciwko komputerowi
+end note
 
 @enduml
