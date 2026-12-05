@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="710.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="710.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
    <left>
       <VBox BorderPane.alignment="CENTER">
          <children>
@@ -52,13 +60,13 @@
                      <children>
                         <HBox prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Model" />
+                              <Label minWidth="-Infinity" text="Nazwa" />
                               <TextField />
                            </children>
                         </HBox>
                         <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <Label minWidth="-Infinity" text="Cena" />
                               <TextField />
                            </children>
                         </HBox>
@@ -70,7 +78,7 @@
                         </HBox>
                         <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <Label minWidth="-Infinity" text="Bieg" />
                               <TextField />
                            </children>
                         </HBox>
@@ -90,13 +98,13 @@
                      <children>
                         <HBox prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Model" />
+                              <Label minWidth="-Infinity" text="Nazwa" />
                               <TextField />
                            </children>
                         </HBox>
                         <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <Label minWidth="-Infinity" text="Cena" />
                               <TextField />
                            </children>
                         </HBox>
@@ -108,7 +116,7 @@
                         </HBox>
                         <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <Label minWidth="-Infinity" text="Obroty" />
                               <TextField />
                            </children>
                         </HBox>
@@ -128,13 +136,13 @@
                      <children>
                         <HBox prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Model" />
+                              <Label minWidth="-Infinity" text="Nazwa" />
                               <TextField />
                            </children>
                         </HBox>
                         <HBox layoutX="20.0" layoutY="20.0" prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Nr rejestracyjny" />
+                              <Label minWidth="-Infinity" text="Cena" />
                               <TextField />
                            </children>
                         </HBox>
@@ -146,7 +154,7 @@
                         </HBox>
                         <HBox layoutX="20.0" layoutY="74.0" prefWidth="200.0" spacing="2.0">
                            <children>
-                              <Label minWidth="-Infinity" text="Prędkość" />
+                              <Label minWidth="-Infinity" text="Stan" />
                               <TextField />
                            </children>
                         </HBox>
