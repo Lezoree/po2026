@@ -1,93 +1,49 @@
 @startuml
-skinparam objectBackgroundColor #EEF5FF
-skinparam objectBorderColor #3A6EA5
-
-object "silnik : SilnikGry" as silnik {
-  numerTury = 12
+object "gracz1 : Gracz" as g1 {
+    id = "G1"
+    nazwa = "Piastowie"
+    zloto = 120
+    produkcja = 45
+    nauka = 30
 }
 
-object "polska : Cywilizacja" as cyw1 {
-  id = "CIV-1"
-  nazwa = "Królestwo Północy"
-  zloto = 140
-  zywnosc = 85
+object "osada1 : Osada" as o1 {
+    id = "OS-1"
+    nazwa = "Gniezno"
+    populacja = 2
+    budynki = [FARMA]
 }
 
-object "bot : Cywilizacja" as cyw2 {
-  id = "CIV-2"
-  nazwa = "Żelazna Horda"
-  zloto = 95
-  zywnosc = 60
+object "jedn1 : Jednostka" as j1 {
+    id = "J-1"
+    typ = WOJOWNIK
+    hp = 100
+    punktyRuchu = 2
 }
 
-object "heks_2_3 : Heks" as h1 {
-  q = 2
-  r = 3
-  teren = LAKA
-  maRuiny = false
+object "heks_2_2 : Heks" as h1 {
+    q = 2
+    r = 2
+    teren = ROWNINA
 }
 
-object "heks_3_3 : Heks" as h2 {
-  q = 3
-  r = 3
-  teren = LAS
-  maRuiny = false
+object "heks_2_3 : Heks" as h2 {
+    q = 2
+    r = 3
+    teren = LAS
 }
 
-object "grod : Osada" as osada {
-  id = "OS-01"
-  nazwa = "Stary Gród"
-  populacja = 3
-  aktualnaProdukcja = "BIBLIOTEKA"
-  postepProdukcji = 45
-}
+g1 *-- o1 : posiada
+g1 *-- j1 : posiada
+o1 --> h1 : leży na
+h1 o-- o1 : zawiera
+j1 --> h2 : stoi na
+h2 o-- j1 : zawiera
 
-object "typWojownik : TypJednostki" as typW {
-  nazwa = "WOJOWNIK"
-  maksHp = 100
-  atak = 25
-  punktyRuchu = 2
-}
-
-object "woj01 : Jednostka" as j1 {
-  id = "JED-001"
-  aktualneHp = 85
-  pozostalePunktyRuchu = 0
-}
-
-object "woj02 : Jednostka" as j2 {
-  id = "JED-002"
-  aktualneHp = 60
-  pozostalePunktyRuchu = 2
-}
-
-object "drzewko1 : DrzewkoTechnologii" as tech1 {
-  zbadaneIds = ["ROLNICTWO", "OBROBKA_BRAZU"]
-  aktualneBadanieId = "PISMO"
-  zgromadzonaNauka = 30
-}
-
-' Powiązania obiektów w pamięci
-silnik --> cyw1
-silnik --> cyw2
-
-cyw1 --> osada
-cyw1 --> j1
-cyw1 --> tech1
-cyw2 --> j2
-
-h1 --> osada
-h1 --> j1
-h2 --> j2
-
-j1 --> typW
-j2 --> typW
-
-note bottom of typW
-  <b>Migawka stanu w pamięci</b> w turze 12:
-  dwaj różni wojownicy (JED-001 i JED-002)
-  mają osobne HP, ruch i właścicieli,
-  ale współdzielą ten sam typ jednostki (WOJOWNIK).
+note bottom of j1
+  Ten sam obiekt **jedn1** jest na liście
+  jednostek gracza ORAZ na polu **heks_2_3**.
+  Przy zapisie do JSON zapisujemy tylko ID,
+  a po wczytaniu sklejamy referencje.
 end note
-
 @enduml

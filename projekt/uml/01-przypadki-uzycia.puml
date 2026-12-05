@@ -1,74 +1,56 @@
 @startuml
 left to right direction
-skinparam packageStyle rectangle
 
 actor "Gracz" as Gracz
 actor "Przeciwnik AI" as AI
 
 rectangle "Gra Strategiczna 4X" {
 
-  package "Eksploracja i walka" {
-    usecase "Wykonaj ruch jednostką" as UC_Ruch
-    usecase "Sprawdź koszt terenu\ni dostępność pola" as UC_Teren
-    usecase "Odkryj mgłę wojny\ni zbadaj ruiny" as UC_Mgla
-    usecase "Zaatakuj wrogą jednostkę" as UC_Atak
-    usecase "Oblicz wynik starcia" as UC_Walka
-    usecase "Przejmij wrogą osadę" as UC_Przejecie
-  }
+    package "Eksploracja i walka" {
+        usecase "Przemieść jednostkę" as UC_Ruch
+        usecase "Odkryj sąsiednie heksy\n(mgła wojny)" as UC_Odkryj
+        usecase "Stocz walkę z jednostką" as UC_Walka
+        usecase "Przejmij wrogą osadę" as UC_Przejmij
+    }
 
-  package "Rozwój imperium" {
-    usecase "Załóż nową osadę" as UC_Zaloz
-    usecase "Rozbuduj osadę\n(kolejka produkcji)" as UC_Rozbuduj
-    usecase "Wybierz badanie\ntechnologii" as UC_Tech
-    usecase "Sprawdź wymagania\ntechnologiczne i zasoby" as UC_Wymagania
-  }
+    package "Osady i ekonomia" {
+        usecase "Załóż nową osadę" as UC_ZalozOsade
+        usecase "Rozbuduj osadę\n(budynki / rekrutacja)" as UC_Rozbuduj
+        usecase "Sprawdź i pobierz zasoby" as UC_Zasoby
+    }
 
-  package "Zarządzanie rozgrywką" {
-    usecase "Zakończ turę" as UC_Tura
-    usecase "Przelicz przychody,\nprodukcję i badania" as UC_Przelicz
-    usecase "Wykonaj turę AI" as UC_TuraAI
-    usecase "Zapisz / Wczytaj\nstan gry" as UC_Zapis
-  }
+    package "Technologie i zarządzanie grą" {
+        usecase "Wybierz technologię\ndo badania" as UC_Tech
+        usecase "Zakończ turę" as UC_KoniecTury
+        usecase "Zapisz / wczytaj stan gry" as UC_Zapis
+    }
 }
 
-' Powiązania aktorów
 Gracz --> UC_Ruch
-Gracz --> UC_Atak
-Gracz --> UC_Zaloz
+Gracz --> UC_ZalozOsade
 Gracz --> UC_Rozbuduj
 Gracz --> UC_Tech
-Gracz --> UC_Tura
+Gracz --> UC_KoniecTury
 Gracz --> UC_Zapis
 
-AI --> UC_TuraAI
 AI --> UC_Ruch
-AI --> UC_Atak
+AI --> UC_Rozbuduj
+AI --> UC_KoniecTury
 
-' Relacje <<include>> (zawsze wykonywane jako część)
-UC_Ruch ..> UC_Teren : <<include>>
-UC_Atak ..> UC_Walka : <<include>>
-UC_Rozbuduj ..> UC_Wymagania : <<include>>
-UC_Tech ..> UC_Wymagania : <<include>>
-UC_Tura ..> UC_Przelicz : <<include>>
+UC_Ruch .> UC_Odkryj : <<include>>
+UC_Rozbuduj .> UC_Zasoby : <<include>>
+UC_Tech .> UC_Zasoby : <<include>>
 
-' Relacje <<extend>> (opcjonalne, zależne od warunku)
-UC_Mgla ..> UC_Ruch : <<extend>>
-UC_Przejecie ..> UC_Atak : <<extend>>
-UC_TuraAI ..> UC_Tura : <<extend>>
+UC_Walka .> UC_Ruch : <<extend>>
+UC_Przejmij .> UC_Walka : <<extend>>
 
-note right of UC_Mgla
-  tylko gdy jednostka wchodzi
-  w pobliże nieodkrytych heksów
+note right of UC_Walka
+  tylko gdy na docelowym
+  heksie stoi jednostka wroga
 end note
 
-note right of UC_Przejecie
-  tylko gdy na polu stoi
-  wroga osada bez obrońców
+note right of UC_Przejmij
+  tylko gdy obrońca osady
+  został pokonany
 end note
-
-note right of UC_TuraAI
-  tylko w trybie gry
-  przeciwko komputerowi
-end note
-
 @enduml
