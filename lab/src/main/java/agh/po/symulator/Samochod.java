@@ -65,4 +65,24 @@ public class Samochod {
         return aktualnaPozycja;
     }
 
+    public String getModel() {
+        return model;
+    }
+
+    public String getNrRejest() {
+        return nrRejest;
+    }
+
+    public String getWagaTekst() {
+        return String.valueOf(getWaga());
+    }
+
+    public String getAktPredkoscTekst() {
+        return String.valueOf(getAktPredkosc());
+    }
+
+    public String getCenaSkrzyniTekst() {
+        return String.valueOf(skrzynia.getCena());
+    }
+
 }
