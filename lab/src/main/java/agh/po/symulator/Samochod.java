@@ -30,7 +30,11 @@ public class Samochod {
         System.out.println(("Wylaczanie samochodu."));
         silnik.zatrzymaj();
         while(skrzynia.getAktualnyBieg() > 0){
-            skrzynia.zmniejszBieg();
+            try {
+                skrzynia.zmniejszBieg();
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
@@ -83,6 +87,21 @@ public class Samochod {
 
     public String getCenaSkrzyniTekst() {
         return String.valueOf(skrzynia.getCena());
+    }
+
+    public String getWagaSkrzyniTekst() {return String.valueOf(skrzynia.getWaga() + skrzynia.getSprzeglo().getWaga());}
+
+    public Silnik getSilnik() {
+        return silnik;
+    }
+
+    public SkrzyniaBiegow getSkrzynia() {
+        return skrzynia;
+    }
+
+    @Override
+    public String toString() {
+        return model + " (" + nrRejest + ")";
     }
 
 }

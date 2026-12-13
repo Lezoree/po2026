@@ -13,14 +13,38 @@ public class SkrzyniaBiegowTest {
 
         sprzeglo.wcisnij();
 
-        skrzynia.zwiekszBieg();
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
         assertEquals(1, skrzynia.getAktualnyBieg(),DELTA);
 
-        skrzynia.zwiekszBieg(); //2
-        skrzynia.zwiekszBieg(); //3
-        skrzynia.zwiekszBieg(); //4
-        skrzynia.zwiekszBieg(); //5
-        skrzynia.zwiekszBieg(); //6?
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } //2
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } //3
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } //4
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } //5
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } //6?
 
         assertEquals(5, skrzynia.getAktualnyBieg());
         assertEquals(2.0, skrzynia.getAktualnePrzelozenie(),DELTA);
@@ -33,21 +57,37 @@ public class SkrzyniaBiegowTest {
 
         sprzeglo.wcisnij();
 
-        skrzynia.zmniejszBieg(); //-1?
+        try {
+            skrzynia.zmniejszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        } //-1?
         assertEquals(0, skrzynia.getAktualnyBieg());
         assertEquals(0.0, skrzynia.getAktualnePrzelozenie(), DELTA);
 
-        skrzynia.zwiekszBieg();     //1
-        skrzynia.zwiekszBieg();     //2
-        skrzynia.zmniejszBieg();    //1
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }     //1
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }     //2
+        try {
+            skrzynia.zmniejszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }    //1
 
         assertEquals(1, skrzynia.getAktualnyBieg());
         assertEquals(1.12, skrzynia.getAktualnePrzelozenie(), DELTA);
 
     }
 
-    @org.junit.Test(expected = IllegalStateException.class)
-    public void zmniejszanieBieguBezSprzegla() {
+    @org.junit.Test(expected = Exception.class)
+    public void zmniejszanieBieguBezSprzegla() throws Exception{
         Sprzeglo sprzeglo = new Sprzeglo("Luk", 5.0, 450.0);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manual 5-biegowy", 40.0, 2500.0, sprzeglo);
 
@@ -58,16 +98,16 @@ public class SkrzyniaBiegowTest {
         skrzynia.zmniejszBieg();
     }
 
-    @org.junit.Test(expected = IllegalStateException.class)
-    public void zwiekszanieBieguBezSprzegla() {
+    @org.junit.Test(expected = Exception.class)
+    public void zwiekszanieBieguBezSprzegla() throws Exception{
         Sprzeglo sprzeglo = new Sprzeglo("Luk", 5.0, 450.0);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manual 5-biegowy", 40.0, 2500.0, sprzeglo);
 
         skrzynia.zwiekszBieg();
     }
 
-    @org.junit.Test(expected = IllegalStateException.class)
-    public void zmianaBieguBezStworzonegoSprzegla() {
+    @org.junit.Test(expected = Exception.class)
+    public void zmianaBieguBezStworzonegoSprzegla() throws Exception{
         //Sprzeglo sprzeglo = new Sprzeglo("Luk", 5.0, 450.0);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("Manual 5-biegowy", 40.0, 2500.0, null);
         skrzynia.zwiekszBieg();

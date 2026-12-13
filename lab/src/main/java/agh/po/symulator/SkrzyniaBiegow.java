@@ -12,10 +12,10 @@ public class SkrzyniaBiegow extends Komponent{
         this.aktualnyBieg = 0;
         aktualizacjaPrzelozenia();
     }
-    public void zwiekszBieg(){
+    public void zwiekszBieg() throws Exception{
 
         if (sprzeglo == null || !sprzeglo.isStanSprzegla()){
-            throw new IllegalStateException("Nie mozna wrzucic biego bez wcisnietego sprzegla. ");
+            throw new Exception("Nie mozna zwiekszyc biegu bez wcisnietego sprzegla. ");
         }
 
         if(aktualnyBieg < iloscBiegow){
@@ -29,10 +29,10 @@ public class SkrzyniaBiegow extends Komponent{
         }
     }
 
-    public void zmniejszBieg(){
+    public void zmniejszBieg() throws Exception{
 
         if(sprzeglo == null || !sprzeglo.isStanSprzegla()){
-            throw new IllegalStateException("Nie mozna wrzucic biego bez wcisnietego sprzegla. ");
+            throw new Exception("Nie mozna zmniejszyc biegu bez wcisnietego sprzegla. ");
         }
 
         if(aktualnyBieg > 0){
@@ -81,5 +81,9 @@ public class SkrzyniaBiegow extends Komponent{
 
     public int getAktualnyBieg(){
         return aktualnyBieg;
+    }
+
+    public String getAktualnyBiegTekst() {
+        return String.valueOf(getAktualnyBieg());
     }
 }

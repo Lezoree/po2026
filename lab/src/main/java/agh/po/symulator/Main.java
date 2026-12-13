@@ -11,12 +11,20 @@ public class Main {
 
         dylizans.wlacz();
 
-        skrzynia.zwiekszBieg();
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
         silnik.zwiekszObroty();
         silnik.zwiekszObroty();
         System.out.println("Aktualna predkosc: " + dylizans.getAktPredkosc() + "km/h");
 
-        skrzynia.zwiekszBieg();
+        try {
+            skrzynia.zwiekszBieg();
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
         System.out.println("Aktualna predkosc: " + dylizans.getAktPredkosc() + "km/h");
 
         System.out.println("Calkowita waga czesci: " + dylizans.getWaga() + "kg");
