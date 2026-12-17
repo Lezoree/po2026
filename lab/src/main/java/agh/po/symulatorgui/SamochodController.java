@@ -1,65 +1,69 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
-import javafx.event.ActionEvent;
+import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.control.Alert;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.application.Platform;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class SamochodController implements SamochodListener{
 
-    public TextField modelTextField;
-    public TextField rejestracjaTextField;
-    public TextField wagaSamochoduTextField;
-    public TextField predkoscTextField;
-    public Button wlaczButton;
-    public Button wylaczButton;
+    @FXML private TextField modelTextField;
+    @FXML private TextField rejestracjaTextField;
+    @FXML private TextField wagaSamochoduTextField;
+    @FXML private TextField predkoscTextField;
+    @FXML private Button wlaczButton;
+    @FXML private Button wylaczButton;
 
 
-    public TextField nazwaSkrzyniTextField;
-    public TextField cenaSkrzyniTextField;
-    public TextField wagaSkrzyniTextField;
-    public TextField biegTextField;
-    public Button zwiekszBiegButton;
-    public Button zmniejszBiegButton;
+    @FXML private TextField nazwaSkrzyniTextField;
+    @FXML private TextField cenaSkrzyniTextField;
+    @FXML private TextField wagaSkrzyniTextField;
+    @FXML private TextField biegTextField;
+    @FXML private Button zwiekszBiegButton;
+    @FXML private Button zmniejszBiegButton;
 
 
-    public TextField nazwaSilnikaTextField;
-    public TextField cenaSilnikaTextField;
-    public TextField wagaSilnikaTextField;
-    public TextField obrotyTextField;
-    public Button dodajGazuButton;
-    public Button zdejmijGazuButton;
+    @FXML private TextField nazwaSilnikaTextField;
+    @FXML private TextField cenaSilnikaTextField;
+    @FXML private TextField wagaSilnikaTextField;
+    @FXML private TextField obrotyTextField;
+    @FXML private Button dodajGazuButton;
+    @FXML private Button zdejmijGazuButton;
 
 
-    public TextField nazwaSprzeglaTextField;
-    public TextField cenaSprzeglaTextField;
-    public TextField wagaSprzeglaTextField;
-    public TextField stanSprzeglaTextField;
-    public Button nacisnijSprzegloButton;
-    public Button zwolnijSprzegloButton;
-    
-    public ComboBox<Samochod> carComboBox;
-    public Button dodajNowyButton;
-    public Button usunButton;
+    @FXML private TextField nazwaSprzeglaTextField;
+    @FXML private TextField cenaSprzeglaTextField;
+    @FXML private TextField wagaSprzeglaTextField;
+    @FXML private TextField stanSprzeglaTextField;
+    @FXML private Button nacisnijSprzegloButton;
+    @FXML private Button zwolnijSprzegloButton;
 
-    public AnchorPane mapPane;
-    public ImageView carImageView;
-    public Button jedzDoCeluButton;
+    @FXML private ComboBox<Samochod> samochodComboBox;
+    @FXML private Button dodajNowyButton;
+    @FXML private Button usunButton;
+
+    @FXML private AnchorPane mapaPane;
+    @FXML private ImageView samochodImageView;
+    @FXML private Button jedzDoCeluButton;
 
     private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
     private Samochod samochod;
 
     private void pokazBlad(String wiadomosc) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Błąd");
+        alert.setTitle("Blad");
         alert.setHeaderText(null);
         alert.setContentText(wiadomosc);
         alert.showAndWait();
@@ -79,13 +83,13 @@ public class SamochodController implements SamochodListener{
         Pozycja start2 = new Pozycja(50, 50);
         samochody.add(new Samochod("KR 2137A", "Audi A3", 240.0, silnik2, skrzynia2, start2));
 
-        carComboBox.setItems(samochody);
-        carComboBox.setOnAction(event ->
-                ustawAktywny(carComboBox.getSelectionModel().getSelectedItem()));
-        carComboBox.getSelectionModel().selectFirst();
-        ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+        samochodComboBox.setItems(samochody);
+        samochodComboBox.setOnAction(event ->
+                ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem()));
+        samochodComboBox.getSelectionModel().selectFirst();
+        ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem());
 
-        mapPane.setOnMouseClicked(event -> {
+        mapaPane.setOnMouseClicked(event -> {
             if (samochod == null) return;
             Pozycja cel = new Pozycja(event.getX(), event.getY());
             samochod.jedzDo(cel);
@@ -169,12 +173,12 @@ public class SamochodController implements SamochodListener{
         wagaSprzeglaTextField.setText(String.valueOf(aktSprzeglo.getWaga()));
         stanSprzeglaTextField.setText(String.valueOf(aktSprzeglo.isStanSprzegla()));
 
-        carImageView.setTranslateX(samochod.getAktualnaPozycja().getX());
-        carImageView.setTranslateY(samochod.getAktualnaPozycja().getY());
+        samochodImageView.setTranslateX(samochod.getAktualnaPozycja().getX());
+        samochodImageView.setTranslateY(samochod.getAktualnaPozycja().getY());
     }
 
     @FXML
-    public void onJedzDoCeluButton() {
+    private void onJedzDoCeluButton() {
         if (samochod == null) return;
         samochod.jedzDo(new Pozycja(300, 200));
     }
@@ -203,8 +207,8 @@ public class SamochodController implements SamochodListener{
     }
 
     @FXML
-    public void onUsunButton() {
-        Samochod wybrany = carComboBox.getSelectionModel().getSelectedItem();
+    private void onUsunButton() {
+        Samochod wybrany = samochodComboBox.getSelectionModel().getSelectedItem();
         if (wybrany == null) {
             wybrany = samochod;
         }
@@ -213,11 +217,12 @@ public class SamochodController implements SamochodListener{
         samochody.remove(wybrany);
 
         if (samochody.isEmpty()) {
-            carComboBox.getSelectionModel().clearSelection();
+            samochodComboBox.getSelectionModel().clearSelection();
             ustawAktywny(null);
+            wyczyscPola();
         } else {
-            carComboBox.getSelectionModel().selectFirst();
-            ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+            samochodComboBox.getSelectionModel().selectFirst();
+            ustawAktywny(samochodComboBox.getSelectionModel().getSelectedItem());
         }
     }
 
@@ -231,5 +236,32 @@ public class SamochodController implements SamochodListener{
         samochod = nowy;
         if (samochod != null) samochod.addListener(this);
         refresh();
+    }
+
+    public boolean czyIstniejeRejestracja(String nrRejest) {
+        for (Samochod s : samochody) {
+            if (s.getNrRejest().equalsIgnoreCase(nrRejest)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @FXML
+    private void onDodajNowyButton() throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("dodaj-samochod-view.fxml"));
+        Stage stage = new Stage();
+        stage.setScene(new Scene(loader.load()));
+        stage.setTitle("Dodaj nowy samochód");
+        DodajSamochodController ctrl = loader.getController();
+        ctrl.setMainController(this);
+        stage.show();
+    }
+
+    public void dodajSamochod(Samochod nowy) {
+        samochody.add(nowy);
+        samochodComboBox.getSelectionModel().select(nowy);
+        ustawAktywny(nowy);
     }
 }

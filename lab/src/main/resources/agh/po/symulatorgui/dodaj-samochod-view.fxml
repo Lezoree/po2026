@@ -16,16 +16,16 @@
     <TextField fx:id="modelTextField"/>
 
     <Label text="Nr rejestracyjny:"/>
-    <TextField fx:id="registrationTextField"/>
+    <TextField fx:id="rejestracjaTextField"/>
 
     <Label text="Prędkość maksymalna (km/h):"/>
     <TextField fx:id="predkoscMaxTextField"/>
 
     <Label text="Silnik:"/>
-    <ComboBox fx:id="engineComboBox" maxWidth="Infinity"/>
+    <ComboBox fx:id="silnikComboBox" maxWidth="Infinity"/>
 
     <HBox spacing="10.0" alignment="CENTER_RIGHT">
-        <Button fx:id="confirmButton" text="Dodaj" onAction="#onConfirmButton"/>
-        <Button fx:id="cancelButton" text="Anuluj" onAction="#onCancelButton"/>
+        <Button fx:id="zatwierdzButton" text="Dodaj" onAction="#onZatwierdzButton"/>
+        <Button fx:id="anulujButton" text="Anuluj" onAction="#onAnulujButton"/>
     </HBox>
 </VBox>
