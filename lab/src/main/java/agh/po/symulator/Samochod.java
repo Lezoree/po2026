@@ -1,6 +1,7 @@
 package agh.po.symulator;
+import java.util.*;
 
-public class Samochod {
+public class Samochod extends Thread{
     private boolean stanWlaczenia;
     private String nrRejest;
     private String model;
@@ -10,6 +11,9 @@ public class Samochod {
     private SkrzyniaBiegow skrzynia;
     private Pozycja aktualnaPozycja;
 
+    private final List<SamochodListener> listeners = new ArrayList<>();
+    private volatile Pozycja cel;
+
     public Samochod(String nrRejest, String model, double predkoscMax, Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja aktualnaPozycja){
         this.nrRejest = nrRejest;
         this.model = model;
@@ -18,36 +22,41 @@ public class Samochod {
         this.skrzynia = skrzynia;
         this.aktualnaPozycja = aktualnaPozycja;
         this.stanWlaczenia = false;
+        setDaemon(true);
+        start();
     }
 
     public void wlacz() {
         stanWlaczenia = true;
         System.out.println("Uruchamianie samochodu " + model + ", "+ nrRejest);
         silnik.uruchom();
+        notifyListeners();
     }
     public void wylacz() {
         stanWlaczenia = false;
         System.out.println(("Wylaczanie samochodu."));
         silnik.zatrzymaj();
+        Sprzeglo sprzeglo = skrzynia.getSprzeglo();
+        boolean byloWcisniete = sprzeglo != null && sprzeglo.isStanSprzegla();
+        if (sprzeglo != null && !byloWcisniete) {
+            sprzeglo.wcisnij();
+        }
         while(skrzynia.getAktualnyBieg() > 0){
             try {
                 skrzynia.zmniejszBieg();
             } catch (Exception e) {
                 System.out.println(e.getMessage());
+                break;
             }
         }
+        if (sprzeglo != null && !byloWcisniete) {
+            sprzeglo.zwolnij();
+        }
+        notifyListeners();
     }
 
-    public void jedzDo(Pozycja cel) {
-        if(stanWlaczenia) {
-            double deltaX = cel.getX() - aktualnaPozycja.getX();
-            double deltaY = cel.getY() - aktualnaPozycja.getY();
-            aktualnaPozycja.aktualizujPozycje(deltaX, deltaY);
-            System.out.println("Samochod pojechal do: " + aktualnaPozycja.getPozycja());
-        }
-        else {
-            System.out.println("Nie udalo sie przemiescic - samochod jesy wylaczony.");
-        }
+    public void jedzDo(Pozycja nowyCel) {
+        this.cel = nowyCel;
     }
 
     public double getWaga(){
@@ -55,7 +64,7 @@ public class Samochod {
     }
 
     public double getAktPredkosc(){
-        if(!stanWlaczenia) {
+        if(!stanWlaczenia || (skrzynia.getSprzeglo() != null && skrzynia.getSprzeglo().isStanSprzegla())) {
             return 0;
         }
         double predkosc = silnik.getObroty() * skrzynia.getAktualnePrzelozenie() * 0.02;
@@ -63,6 +72,62 @@ public class Samochod {
             return predkoscMax;
         }
         return predkosc;
+    }
+
+    public void addListener(SamochodListener l) { listeners.add(l); }
+    public void removeListener(SamochodListener l) { listeners.remove(l); }
+
+    private void notifyListeners() {
+        for (SamochodListener l : listeners) {
+            l.update();
+        }
+    }
+
+    public void zwiekszBieg() throws Exception {
+        skrzynia.zwiekszBieg();
+        notifyListeners();
+    }
+
+    public void zmniejszBieg() throws Exception {
+        skrzynia.zmniejszBieg();
+        notifyListeners();
+    }
+
+    public void zwiekszObroty() {
+        silnik.zwiekszObroty();
+        notifyListeners();
+    }
+
+    public void zmniejszObroty() {
+        silnik.zmniejszObroty();
+        notifyListeners();
+    }
+
+    public void wcisnijSprzeglo() {
+        skrzynia.getSprzeglo().wcisnij();
+        notifyListeners();
+    }
+
+    public void zwolnijSprzeglo() {
+        skrzynia.getSprzeglo().zwolnij();
+        notifyListeners();
+    }
+
+    public void run() {
+        double dt = 0.1;
+        while (true) {
+            Pozycja docelowa = cel;
+            if (docelowa != null && !aktualnaPozycja.rowna(docelowa)) {
+                aktualnaPozycja.przemiesc(dt, getAktPredkosc(), docelowa);
+                notifyListeners();
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                return;
+            }
+
+        }
     }
 
     public Pozycja getAktualnaPozycja() {
@@ -103,5 +168,7 @@ public class Samochod {
     public String toString() {
         return model + " (" + nrRejest + ")";
     }
+
+
 
 }

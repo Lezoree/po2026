@@ -43,6 +43,14 @@ public class Pozycja {
         }
     }
 
+    public boolean rowna(Pozycja inna) {
+        if (inna == null) {
+            return false;
+        }
+        double eps = 1e-6;
+        return Math.abs(this.x - inna.x) < eps && Math.abs(this.y - inna.y) < eps;
+    }
+
     public String getPozycja(){
         return String.format("%.1f, %.1f", this.x, this.y);
     }

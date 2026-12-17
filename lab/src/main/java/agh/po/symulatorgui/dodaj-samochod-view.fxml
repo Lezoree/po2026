@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10.0" prefWidth="320.0"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="agh.po.symulatorgui.DodajSamochodController">
+    <padding>
+        <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+    </padding>
+
+    <Label text="Model:"/>
+    <TextField fx:id="modelTextField"/>
+
+    <Label text="Nr rejestracyjny:"/>
+    <TextField fx:id="registrationTextField"/>
+
+    <Label text="Prędkość maksymalna (km/h):"/>
+    <TextField fx:id="predkoscMaxTextField"/>
+
+    <Label text="Silnik:"/>
+    <ComboBox fx:id="engineComboBox" maxWidth="Infinity"/>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button fx:id="confirmButton" text="Dodaj" onAction="#onConfirmButton"/>
+        <Button fx:id="cancelButton" text="Anuluj" onAction="#onCancelButton"/>
+    </HBox>
+</VBox>
